@@ -1,4 +1,4 @@
-FROM golang:1.26.1 AS builder
+FROM golang:1.26.11 AS builder
 
 ARG VERSION
 ENV PKG github.com/taihen/kubernetes-event-exporter/pkg

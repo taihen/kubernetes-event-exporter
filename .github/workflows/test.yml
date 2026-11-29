@@ -12,10 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
-    - name: Set up Go 1.26.1
+    - name: Set up Go 1.26.11
       uses: actions/setup-go@v6
       with:
-        go-version: "1.26.1"
+        go-version: "1.26.11"
       id: go
 
     - name: Check out code into the Go module directory
@@ -27,11 +27,10 @@ jobs:
     - name: Test
       run:  go test ./...
 
-    # Informational only: master has reachable findings on go1.26.1 (38 at the
-    # 2026-11-29 CI scan, 33 of them standard library), so this must not gate
-    # build/test. Flip continue-on-error off only after BOTH the dependency bump
-    # (t_1a17e085) and the toolchain bump to go1.26.11 (t_8429c35d) have merged;
-    # go-version-input below moves with the toolchain bump.
+    # Informational only: master has reachable findings on the pinned toolchain
+    # (38 at the last scan, 33 of them standard library), so this must not gate
+    # build/test. Flip continue-on-error off once the dependency bump (#109) and
+    # the toolchain bump to go1.26.11 have both merged.
     - name: govulncheck
       uses: golang/govulncheck-action@v1
       with:
