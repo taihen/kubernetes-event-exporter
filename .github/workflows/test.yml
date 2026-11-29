@@ -27,13 +27,12 @@ jobs:
     - name: Test
       run:  go test ./...
 
-    # Informational only: master has reachable findings on the pinned toolchain
-    # (38 at the last scan, 33 of them standard library), so this must not gate
-    # build/test. Flip continue-on-error off once the dependency bump (#109) and
-    # the toolchain bump to go1.26.11 have both merged.
+    # Scans clean on the pinned toolchain (go1.26.11): 0 symbol-level and 0
+    # imported-package findings. Only two unreachable module-level findings
+    # remain in aws-sdk-go v1.55.8 (GO-2022-0635, GO-2022-0646); no fix is
+    # available and govulncheck exits 0 on them.
     - name: govulncheck
       uses: golang/govulncheck-action@v1
       with:
-        go-version-input: "1.26.1"
+        go-version-input: "1.26.11"
         go-package: ./...
-      continue-on-error: true
