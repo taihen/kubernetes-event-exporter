@@ -26,3 +26,14 @@ jobs:
     
     - name: Test
       run:  go test ./...
+
+    # Informational only. master has reachable findings (11 at the 2026-11-29
+    # sweep), so this step must never gate build/test. Once the dependency bump
+    # in t_1a17e085 has merged and master scans clean, drop continue-on-error
+    # to make govulncheck a real gate.
+    - name: govulncheck
+      uses: golang/govulncheck-action@v1
+      with:
+        go-version-input: "1.26.1"
+        go-package: ./...
+      continue-on-error: true
