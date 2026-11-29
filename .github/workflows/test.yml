@@ -27,10 +27,7 @@ jobs:
     - name: Test
       run:  go test ./...
 
-    # Scans clean on the pinned toolchain (go1.26.11): 0 symbol-level and 0
-    # imported-package findings. Only two unreachable module-level findings
-    # remain in aws-sdk-go v1.55.8 (GO-2022-0635, GO-2022-0646); no fix is
-    # available and govulncheck exits 0 on them.
+    # I enable this gate now that master scans clean on Go 1.26.11.
     - name: govulncheck
       uses: golang/govulncheck-action@v1
       with:
